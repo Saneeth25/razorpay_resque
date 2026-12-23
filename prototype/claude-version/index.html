@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ResQ: Dispute Prevention &amp; Resolution Agent</title>
+<meta name="claude:search" content="Interactive product prototype of ResQ, a merchant tool for late online orders. A support lead opens a case, sees parcel scans, support promises and payment status on one timeline, reviews an AI recommendation, then approves, edits, rejects or stops it and sees the result. Navy, white and bright blue app layout with sample data.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+
+<style>
+@font-face{font-family:'TASA Orbiter';font-weight:600;font-display:swap;src:url(tasa-orbiter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'TASA Orbiter';font-weight:700;font-display:swap;src:url(tasa-orbiter-latin-700-normal.woff2) format('woff2')}
+:root{color-scheme:light;--navy:#02042b;--navy2:#0b1f49;--blue:#3395ff;--link:#1259c3;--ink:#17213a;--mute:#56627c;--line:#d9e2ee;--wash:#f3f7fc;--sky:#e6f1ff;--ok:#08794e;--okbg:#e4f7ee;--bad:#c23a0b;--badbg:#fff0e8;--h:'TASA Orbiter',Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--h);color:var(--navy);line-height:1.2;text-wrap:balance;letter-spacing:-.01em}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid #8ec5ff;outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #b9c7db;background:#fff;font-weight:600}.btn:hover:not(:disabled){border-color:var(--link);color:var(--link)}
+.btn.go{background:var(--blue);border-color:var(--blue);color:var(--navy)}.btn.go:hover:not(:disabled){background:#5aabff;color:var(--navy)}
+.txt{border:0;background:none;color:var(--link);font-weight:600;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.s{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--navy);color:#fff}.top>div{max-width:1400px;margin:auto;padding:0 20px;display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px var(--h);padding:12px 0}.logo>span{line-height:1.15}.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav button{background:none;border:0;color:#c5d3ef;min-height:56px;padding:0 13px;font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}.top nav button[aria-current=page]{color:#fff;border-color:var(--blue)}
+.who{margin-left:auto;font-size:13px;color:#c5d3ef;text-align:right;line-height:1.35}
+.guide{background:var(--sky);border-bottom:1px solid #bddcff}.guide>div{max-width:1400px;margin:auto;padding:9px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;color:var(--navy2)}
+main{max-width:1400px;margin:auto;padding:20px}
+</style>
+<header class="top"><div><span class="logo"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="12" fill="none" stroke="#fff" stroke-width="9"/><circle cx="18" cy="18" r="12" fill="none" stroke="#3395ff" stroke-width="9" stroke-dasharray="9.425" transform="rotate(-22.500 18 18)"/></svg><span>ResQ</span></span>
+<nav id="nav" aria-label="Main"></nav><div class="who">Mitti &amp; Co., D2C SME<br>Ananya, support lead</div></div></header>
+<div class="guide" id="guide"></div>
+<main id="view"></main>
+<style>
+.foot{max-width:1400px;margin:auto;padding:0 20px 28px;font-size:13px;color:var(--mute)}
+.desk{display:grid;grid-template-columns:260px minmax(0,1fr) 400px;gap:18px;align-items:start}
+.title{margin-bottom:16px}.title h1{font-size:27px}.title p{margin-top:3px;color:var(--mute)}.live .btn{padding-inline:13px;white-space:nowrap}.queue h2{font-size:22px;margin-bottom:4px}.queue ul{list-style:none;margin:14px 0;padding:0;display:grid;gap:8px}
+.queue li button{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.queue li button[aria-current=true]{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.queue b{display:flex;justify-content:space-between;gap:8px}.tag{display:inline-block;margin-top:7px;padding:2px 9px;border-radius:6px;font-size:13px;font-weight:600;background:var(--sky);color:var(--link)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.ok{background:var(--okbg);color:var(--ok)}
+.rest{border-top:1px solid var(--line);padding-top:12px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.sheet>div{padding:18px 20px}.sheet>div+div{border-top:1px solid var(--line)}
+.hd{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between;align-items:end}.hd h2{font-size:25px}.hd strong{font:700 25px var(--h);color:var(--navy)}
+#tl{display:block;width:100%}#tl text{font:500 13px Inter,system-ui,sans-serif;fill:var(--ink)}#tl .m{fill:var(--mute)}#tl .r{fill:var(--bad);font-weight:650}#tl .n{font:700 14px var(--h);fill:var(--navy)}
+.chat{display:grid;gap:8px;margin:12px 0}.msg{max-width:min(82%,440px);padding:8px 12px;border-radius:12px;background:var(--wash);justify-self:start}.msg.sup{background:var(--sky);justify-self:end}.msg small{display:block;color:var(--mute);font-size:13px}
+.msg.hit{box-shadow:0 0 0 2px var(--bad)}.msg mark{background:#ffd9c4;color:inherit;border-radius:3px}
+.try{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.try label{grid-column:1/-1;font-weight:600}.try input,textarea{border:1px solid #b9c7db;border-radius:8px;background:#fff;padding:10px 12px;width:100%;font-size:16px}.try input{min-height:44px}
+.ai{position:sticky;top:14px;background:#fff;border-radius:14px;border:1px solid #a9d0ff;max-height:max(440px,calc(100vh - 212px));overflow:auto}.bar2{position:sticky;bottom:0;background:#fff;box-shadow:0 -6px 16px #0b1f491a}.ai>div{padding:16px 18px}.ai>div+div{border-top:1px solid var(--line)}
+.rec{background:var(--navy);color:#dbe6fb}.rec h2{color:#fff;font-size:22px;margin:3px 0 8px}.rec .s{color:#a9c4ef}
+.ev{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:2px}.ev button{border:0;background:none;text-align:left;padding:7px 8px;margin-inline:-8px;border-radius:7px;width:calc(100% + 16px);display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px}.ev button:hover{background:var(--wash)}.ev span{color:var(--mute)}
+.chk{display:grid;gap:5px;margin-top:8px}.chk div{display:grid;grid-template-columns:20px minmax(0,1fr);gap:7px}.chk svg{margin-top:3px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.seg button{min-height:40px;border:1px solid #b9c7db;border-radius:8px;background:#fff;padding:0 12px;font-weight:500;font-size:14px}.seg button[aria-pressed=true]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.form{display:grid;gap:6px}.form textarea{margin-bottom:8px}.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.acts .btn{padding-inline:8px}.acts .go{grid-column:1/-1;min-height:50px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}.vs b{display:block}
+.live{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.wait{display:grid;gap:12px;justify-items:start}.bar{height:6px;width:100%;border-radius:3px;background:var(--sky);overflow:hidden}.bar i{display:block;height:100%;width:35%;background:var(--blue);border-radius:3px;animation:sl 1.300s ease-in-out infinite alternate}@keyframes sl{to{transform:translateX(186%)}}
+.steps{list-style:none;margin:10px 0 16px;padding:0;display:grid;gap:10px}.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px}
+.won{background:var(--okbg)}.won h2{font-size:24px;color:#075c3c}.end strong{display:block;font:700 26px/1.2 var(--h);color:var(--navy);margin:6px 0}.won strong{font:700 38px/1.1 var(--h);color:#075c3c;display:block;margin:6px 0}
+.page{display:grid;gap:26px;max-width:1060px}.page h1{font-size:32px;max-width:24em}.lead{max-width:66ch;margin-top:8px}
+.big{background:var(--navy);color:#dbe6fb;border-radius:16px;padding:26px 28px;display:grid;gap:18px}.big h2{color:#fff;font-size:21px}.hb{display:grid;grid-template-columns:150px minmax(0,1fr) 100px;gap:12px;align-items:center}.hb u{display:block;height:30px;border-radius:6px}.hb b{font:700 20px var(--h);color:#fff;text-align:right}
+.rank{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px}.rank h2{font-size:20px}.rw{display:grid;grid-template-columns:200px minmax(0,1fr) 92px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.rw:first-of-type{margin-top:12px}.rw u{display:block;height:14px;border-radius:4px;background:var(--wash);overflow:hidden}.rw i{display:block;height:100%;background:var(--blue);transition:width .6s}.rw.new{background:var(--okbg);margin-inline:-10px;padding-inline:10px;border-radius:8px}.rw em{font-style:normal;text-align:right;font-weight:600}
+.log{margin:12px 0 0;padding:0;list-style:none}.log li{padding:10px 0;border-top:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}.rule:first-of-type{border:0}.rule input[type=range]{width:190px;accent-color:var(--link);min-height:44px}.rule output{display:block;text-align:right;font:700 18px var(--h);color:var(--navy)}.rule input[type=checkbox]{width:24px;height:24px;accent-color:var(--link)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}.flow div{padding:20px}.flow div+div{border-left:1px solid var(--line)}.flow h3{font-size:17px;margin-bottom:6px}.flow .a{background:var(--sky)}.flow .y{background:var(--navy);color:#dbe6fb}.flow .y h3{color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.two ul{margin:8px 0 0;padding-left:20px}.two li{margin:5px 0}.two h2{font-size:20px}
+@media(max-width:1180px){.desk{grid-template-columns:minmax(0,1fr) 380px}.queue{grid-column:1/-1}.queue ul{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.rest{display:none}}
+@media(max-width:860px){.desk{grid-template-columns:minmax(0,1fr)}.ai{position:static;max-height:none;overflow:clip}.ai{order:2}.flow{grid-template-columns:1fr 1fr}.who{display:none}}
+@media(max-width:560px){main{padding:14px 16px}.top>div,.guide>div{padding-inline:16px}.queue ul{grid-template-columns:1fr}.two,.vs,.flow{grid-template-columns:1fr}.flow div+div{border-left:0;border-top:1px solid var(--line)}.hb,.rw{grid-template-columns:minmax(0,1fr) auto}.hb u,.rw u{grid-column:1/-1;grid-row:2}.rule{grid-template-columns:1fr}.rule output{text-align:left}.page h1{font-size:27px}.logo{padding-bottom:0}.title h1{font-size:22px}}
+</style>
+<p class="foot">Concept prototype for the Razorpay AI × PM assignment, Track 01. Not an official Razorpay product. The store, people, courier, orders and results are made up.</p>
+<script src="data.js"></script><script src="app.js"></script>
+</body></html>
